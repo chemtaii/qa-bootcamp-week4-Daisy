@@ -1,7 +1,9 @@
 package io.tana.bootcamp.validator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
@@ -30,5 +32,25 @@ class ProfileValidatorTest {
     @Test
     void returnsFalseWhenNotificationsIsOff() {
         assertFalse(ProfileValidator.isNotified(notificationsOff));
+    }
+
+    @Test
+    void notificationLabelReturnsOnWhenNotificationsTrue() {
+        assertEquals("on", ProfileValidator.notificationLabel(withNotifications));
+    }
+
+    @Test
+    void notificationLabelReturnsOffWhenNotificationsFalse() {
+        assertEquals("off", ProfileValidator.notificationLabel(notificationsOff));
+    }
+
+    @Test
+    void notificationLabelReturnsNotSetWhenNotificationsIsMissing() {
+        assertEquals("not set", ProfileValidator.notificationLabel(withoutNotifications));
+    }
+
+    @Test
+    void notificationLabelReturnsNotSetWhenThereAreNoSettings() {
+        assertEquals("not set", ProfileValidator.notificationLabel(withoutSettings));
     }
 }
